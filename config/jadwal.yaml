@@ -1,0 +1,18 @@
+# Jadwal default. jam: null = diambil dari info. lokasi: null = dari info.
+# wajib: true = otomatis masuk tiap minggu walau tidak ada info.
+zona_waktu: Asia/Jayapura   # WIT
+gereja: GSJA Filadelfia Ambon
+
+ibadah:
+  - {nama: "UMAS (Usia Emas)", hari: senin, jam: null, wajib: false, lokasi: null}
+  - {nama: "Doa 1 Jam", hari: senin, jam: "19:00", wajib: false, lokasi: gereja}
+  - {nama: "Kaum Wanita", hari: selasa, jam: null, wajib: false, lokasi: null}
+  - {nama: "Kaum Pria", hari: selasa, jam: null, wajib: false, lokasi: null}
+  - {nama: "40 Menit Dalam Lawatan Tuhan (Kesembuhan Ilahi)", hari: rabu, jam: "19:00", wajib: true, lokasi: gereja}
+  - {nama: "HF Asyer", hari: kamis, jam: null, wajib: false, lokasi: null}
+  - {nama: "HF Zebulon", hari: kamis, jam: null, wajib: false, lokasi: null}
+  - {nama: "HF Yehuda", hari: kamis, jam: null, wajib: false, lokasi: null}
+  - {nama: "Doa & Puasa", hari: jumat, jam: "18:00", wajib: true, lokasi: gereja}
+  - {nama: "Youth", hari: sabtu, jam: "19:00", wajib: false, lokasi: gereja}
+  - {nama: "Ibadah Raya", hari: minggu, jam: "09:00", wajib: true, lokasi: gereja}
+  - {nama: "Sekolah Minggu", hari: minggu, jam: "09:00", wajib: true, lokasi: gereja lantai 2}

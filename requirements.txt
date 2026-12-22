@@ -1,0 +1,5 @@
+# Tahap 1 saja. Library Telegram, PPT, dan LLM ditambahkan di tahapnya masing-masing.
+PyYAML~=6.0
+python-dotenv~=1.0
+pytest>=8,<10
+tzdata

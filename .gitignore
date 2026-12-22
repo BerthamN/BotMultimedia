@@ -1,0 +1,23 @@
+# Rahasia
+.env
+.env.*
+!.env.example
+
+# Lingkungan dan cache Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Data bot dan log (folder tetap ada lewat .gitkeep)
+data/*
+!data/.gitkeep
+logs/*
+!logs/.gitkeep
+
+# Editor dan sistem
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+~$*.pptx
