@@ -1,0 +1,31 @@
+# Peta nomor slide pada templates/putih_biru.pptx (mulai dari 1).
+file: templates/putih_biru.pptx
+awal: {cover: 1, selamat_datang: 2}
+hf_pembuka: 8
+hf: 9          # untuk nama yang diawali "HF "
+generik: 17    # untuk nama yang tidak ada di daftar ibadah
+pengumuman: 18
+akhir: [14, 15, 16, 19]
+ibadah:
+  "UMAS (Usia Emas)": 3
+  "Doa 1 Jam": 4
+  "Kaum Pria": 5
+  "Kaum Wanita": 6
+  "40 Menit Dalam Lawatan Tuhan (Kesembuhan Ilahi)": 7
+  "Doa & Puasa": 10
+  "Youth": 11
+  "Ibadah Raya": 12
+  "Sekolah Minggu": 13
+
+# Ukuran font otomatis. lebar_huruf = perkiraan lebar rata-rata huruf (x ukuran font).
+font:
+  lebar_huruf: {isi: 0.50, judul: 0.58}   # judul = ibadah dan nama_hf
+  minimum: 0.70    # paling kecil 70% dari ukuran asli
+  langkah: 0.05
+  batas_baris:     # pada ukuran asli; font kecil berarti muat lebih banyak baris
+    keluarga: 1
+    lokasi: 2
+    catatan: 2
+    ibadah: 3
+    nama_hf: 1
+    pengumuman: 11
