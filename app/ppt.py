@@ -213,7 +213,7 @@ def buat_ppt(entri: list[Entri], awal: date, akhir: date, keluaran: Path,
     def kunci(e: Entri):
         return (e.tanggal, e.jam or "99:99", nomor_slide(e), posisi.get(e.nama, 99))
 
-    pembuka = set()   # tanggal yang sudah punya slide pembuka HF
+    urutan_hf = {}   # tanggal -> jumlah HF yang sudah dipakai
     for e in sorted(entri, key=kunci):
         if not awal <= e.tanggal <= akhir:
             raise PptError(f"{e.nama}: tanggal {e.tanggal} di luar minggu ini")
@@ -222,10 +222,13 @@ def buat_ppt(entri: list[Entri], awal: date, akhir: date, keluaran: Path,
                "lokasi": e.lokasi, "catatan": e.catatan, "keluarga": e.keluarga}
         nomor = nomor_slide(e)
         if nomor == peta["hf"]:
-            if e.tanggal not in pembuka:
-                pembuka.add(e.tanggal)
+            ke = urutan_hf.get(e.tanggal, 0)
+            if ke == 0:
                 pakai(peta["hf_pembuka"], {"tanggal": isi["tanggal"]}, e.nama)
+            urutan_hf[e.tanggal] = ke + 1
             isi["nama_hf"] = e.nama[3:]
+            if ke % 2:   # selang-seling: kiri, kanan, kiri
+                nomor = peta["hf_kanan"]
         elif nomor == peta["generik"]:
             isi["ibadah"] = e.nama
         pakai(nomor, isi, e.nama)

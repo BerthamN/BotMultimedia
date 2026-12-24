@@ -2,20 +2,21 @@
 file: templates/putih_biru.pptx
 awal: {cover: 1, selamat_datang: 2}
 hf_pembuka: 8
-hf: 9          # untuk nama yang diawali "HF "
-generik: 17    # untuk nama yang tidak ada di daftar ibadah
-pengumuman: 18
-akhir: [14, 15, 16, 19]
+hf: 9          # untuk nama yang diawali "HF " (teks di kiri)
+hf_kanan: 10   # HF ke-2, ke-4, dst. di hari yang sama
+generik: 18    # untuk nama yang tidak ada di daftar ibadah
+pengumuman: 19
+akhir: [15, 16, 17, 20]
 ibadah:
   "UMAS (Usia Emas)": 3
   "Doa 1 Jam": 4
   "Kaum Pria": 5
   "Kaum Wanita": 6
   "40 Menit Dalam Lawatan Tuhan (Kesembuhan Ilahi)": 7
-  "Doa & Puasa": 10
-  "Youth": 11
-  "Ibadah Raya": 12
-  "Sekolah Minggu": 13
+  "Doa & Puasa": 11
+  "Youth": 12
+  "Ibadah Raya": 13
+  "Sekolah Minggu": 14
 
 # Ukuran font otomatis. lebar_huruf = perkiraan lebar rata-rata huruf (x ukuran font).
 font:

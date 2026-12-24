@@ -116,3 +116,16 @@ def test_judul_pengumuman_tebal_dan_butir_panjang_pindah(tmp_path):
     assert all(runs(file, f"Judul {i}")[0].font.bold for i in "ABC")
     assert not any(r.font.bold for r in runs(file, "rincian"))
     assert sum("PENGUMUMAN" in t for t in teks_slide(file)) == 2
+
+
+def test_hf_selang_seling(tmp_path):
+    file = tmp_path / "a.pptx"
+    kamis, jumat = date(2027, 1, 7), date(2027, 1, 8)
+    buat_ppt([Entri("HF Asyer", kamis), Entri("HF Zebulon", kamis), Entri("HF Yehuda", kamis),
+              Entri("HF Asyer", jumat)], SENIN, MINGGU, file)
+    posisi = [k.left for s in Presentation(file).slides for k in s.shapes
+              if k.has_text_frame and "FAMILY" in k.text_frame.text
+              and any(n in k.text_frame.text for n in ("Asyer", "Zebulon", "Yehuda"))]
+    kiri, kanan = posisi[0], posisi[1]
+    assert kiri < kanan
+    assert posisi == [kiri, kanan, kiri, kiri]  # hari baru mulai lagi dari kiri
