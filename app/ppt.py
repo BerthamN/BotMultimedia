@@ -33,6 +33,7 @@ class Entri:
     lokasi: str = ""     # teks yang tampil di slide
     catatan: str = ""
     keluarga: str = ""   # khusus HF
+    kode: str = ""       # kode baku; kosong = dicari dari nama
 
 
 def format_tanggal(t: date, hari: bool = True) -> str:
@@ -68,7 +69,8 @@ def _jumlah_baris(teks: list[str], lebar: float, ukuran: float, lebar_huruf: flo
 
 def _skala(teks: list[str], lebar: float, ukuran: float, slot: str, font: dict):
     """(skala font, muat?) untuk teks pada satu kotak."""
-    lebar_huruf = font["lebar_huruf"]["judul" if slot in ("ibadah", "nama_hf") else "isi"]
+    jenis = {"ibadah": "judul", "nama_hf": "nama_hf"}.get(slot, "isi")
+    lebar_huruf = font["lebar_huruf"][jenis]
     batas = font["batas_baris"][slot]
     langkah = round((1 - font["minimum"]) / font["langkah"])
     for i in range(langkah + 1):
@@ -203,15 +205,20 @@ def buat_ppt(entri: list[Entri], awal: date, akhir: date, keluaran: Path,
                                   "tanggal_akhir": format_tanggal(akhir, False)})
     pakai(peta["awal"]["selamat_datang"], {})
 
-    posisi = {i.nama: n for n, i in enumerate(muat_jadwal().ibadah)}
+    ibadah = muat_jadwal().ibadah
+    kode_nama = {i.nama: i.kode for i in ibadah}
+    posisi = {i.kode: n for n, i in enumerate(ibadah)}
+
+    def kode_entri(e: Entri) -> str:
+        return e.kode or kode_nama.get(e.nama, "")
 
     def nomor_slide(e: Entri) -> int:
-        if e.nama.startswith("HF "):
+        if kode_entri(e).startswith("hf_") or e.nama.startswith("HF "):
             return peta["hf"]
-        return peta["ibadah"].get(e.nama, peta["generik"])
+        return peta["ibadah"].get(kode_entri(e), peta["generik"])
 
     def kunci(e: Entri):
-        return (e.tanggal, e.jam or "99:99", nomor_slide(e), posisi.get(e.nama, 99))
+        return (e.tanggal, e.jam or "99:99", nomor_slide(e), posisi.get(kode_entri(e), 99))
 
     urutan_hf = {}   # tanggal -> jumlah HF yang sudah dipakai
     for e in sorted(entri, key=kunci):
@@ -226,7 +233,7 @@ def buat_ppt(entri: list[Entri], awal: date, akhir: date, keluaran: Path,
             if ke == 0:
                 pakai(peta["hf_pembuka"], {"tanggal": isi["tanggal"]}, e.nama)
             urutan_hf[e.tanggal] = ke + 1
-            isi["nama_hf"] = e.nama[3:]
+            isi["nama_hf"] = e.nama[3:].upper()
             if ke % 2:   # selang-seling: kiri, kanan, kiri
                 nomor = peta["hf_kanan"]
         elif nomor == peta["generik"]:

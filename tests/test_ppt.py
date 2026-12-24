@@ -31,7 +31,7 @@ def test_hf_generik_dan_pengumuman(tmp_path):
              SENIN, MINGGU, file, pengumuman=["Baris satu\nBaris dua"])
     teks = teks_slide(file)
     assert "Kaum Wanita Wilayah" in teks[2]
-    assert "Asyer" in teks[4] and "Kel. A" in teks[4]
+    assert "ASYER" in teks[4] and "Kel. A" in teks[4]
     assert "Baris satu\nBaris dua" in teks[5]
 
 
@@ -59,8 +59,8 @@ def test_hf_digandakan_dan_urut(tmp_path):
               Entri("HF Zebulon", kamis, "18:00")], SENIN, MINGGU, file)
     teks = teks_slide(file)
     assert len(teks) == 10  # 2 awal, pembuka, 3 HF, 4 penutup
-    assert [n for t in teks for n in ("Zebulon", "Asyer", "Yehuda") if n in t] == \
-        ["Zebulon", "Asyer", "Yehuda"]
+    assert [n for t in teks for n in ("ZEBULON", "ASYER", "YEHUDA") if n in t] == \
+        ["ZEBULON", "ASYER", "YEHUDA"]
     assert not any("{" in t for t in teks)
 
 
@@ -125,7 +125,7 @@ def test_hf_selang_seling(tmp_path):
               Entri("HF Asyer", jumat)], SENIN, MINGGU, file)
     posisi = [k.left for s in Presentation(file).slides for k in s.shapes
               if k.has_text_frame and "FAMILY" in k.text_frame.text
-              and any(n in k.text_frame.text for n in ("Asyer", "Zebulon", "Yehuda"))]
+              and any(n in k.text_frame.text for n in ("ASYER", "ZEBULON", "YEHUDA"))]
     kiri, kanan = posisi[0], posisi[1]
     assert kiri < kanan
     assert posisi == [kiri, kanan, kiri, kiri]  # hari baru mulai lagi dari kiri

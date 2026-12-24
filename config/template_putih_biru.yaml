@@ -7,20 +7,20 @@ hf_kanan: 10   # HF ke-2, ke-4, dst. di hari yang sama
 generik: 18    # untuk nama yang tidak ada di daftar ibadah
 pengumuman: 19
 akhir: [15, 16, 17, 20]
-ibadah:
-  "UMAS (Usia Emas)": 3
-  "Doa 1 Jam": 4
-  "Kaum Pria": 5
-  "Kaum Wanita": 6
-  "40 Menit Dalam Lawatan Tuhan (Kesembuhan Ilahi)": 7
-  "Doa & Puasa": 11
-  "Youth": 12
-  "Ibadah Raya": 13
-  "Sekolah Minggu": 14
+ibadah:        # kuncinya = kode di jadwal.yaml
+  umas: 3
+  doa_1_jam: 4
+  kaum_pria: 5
+  kaum_wanita: 6
+  lawatan_tuhan: 7
+  doa_puasa: 11
+  youth: 12
+  ibadah_raya: 13
+  sekolah_minggu: 14
 
 # Ukuran font otomatis. lebar_huruf = perkiraan lebar rata-rata huruf (x ukuran font).
 font:
-  lebar_huruf: {isi: 0.50, judul: 0.58}   # judul = ibadah dan nama_hf
+  lebar_huruf: {isi: 0.50, judul: 0.58, nama_hf: 0.75}   # nama_hf huruf kapital, lebih lebar
   minimum: 0.70    # paling kecil 70% dari ukuran asli
   langkah: 0.05
   batas_baris:     # pada ukuran asli; font kecil berarti muat lebih banyak baris

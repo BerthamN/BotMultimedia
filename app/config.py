@@ -9,9 +9,10 @@ from dotenv import dotenv_values
 
 ROOT = Path(__file__).resolve().parent.parent
 HARI = ("senin", "selasa", "rabu", "kamis", "jumat", "sabtu", "minggu")
-KOLOM = {"nama", "hari", "jam", "wajib", "lokasi"}
+KOLOM = {"kode", "nama", "hari", "jam", "wajib", "lokasi"}
 RAHASIA = ("TELEGRAM_BOT_TOKEN", "DEEPSEEK_API_KEY", "GEMINI_API_KEY")
 PERAN = ("WHITELIST_PEMBUAT", "WHITELIST_MULMED", "WHITELIST_DEPARTEMEN")
+POLA_KODE = re.compile(r"[a-z0-9_]+")
 POLA_JAM = re.compile(r"([01]\d|2[0-3]):[0-5]\d")
 
 
@@ -21,6 +22,7 @@ class ConfigError(Exception):
 
 @dataclass(frozen=True)
 class Ibadah:
+    kode: str
     nama: str
     hari: str
     jam: str | None
@@ -61,13 +63,20 @@ def muat_jadwal(path: Path = ROOT / "config" / "jadwal.yaml") -> Jadwal:
         salah.append("daftar ibadah kosong")
         daftar = []
 
-    hasil, nama_terpakai = [], set()
+    hasil, nama_terpakai, kode_terpakai = [], set(), set()
     for no, item in enumerate(daftar, 1):
         if not isinstance(item, dict) or set(item) != KOLOM:
             salah.append(f"ibadah ke-{no}: kolom harus tepat {', '.join(sorted(KOLOM))}")
             continue
         label = f"ibadah ke-{no} ({item['nama']})"
         jumlah_awal = len(salah)
+        kode = item["kode"]
+        if not (isinstance(kode, str) and POLA_KODE.fullmatch(kode)):
+            salah.append(f"{label}: kode hanya boleh huruf kecil, angka, dan garis bawah")
+        elif kode in kode_terpakai:
+            salah.append(f"{label}: kode ganda")
+        else:
+            kode_terpakai.add(kode)
         if not _teks(item["nama"]):
             salah.append(f"{label}: nama kosong")
         elif item["nama"].casefold() in nama_terpakai:

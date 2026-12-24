@@ -19,6 +19,8 @@ def test_jadwal_asli_valid():
     ("wajib: true, lokasi", "wajib: ya, lokasi_x: 1, lokasi"),
     ("wajib: false", "wajib: mungkin"),
     ("HF Zebulon", "HF Asyer"),
+    ("kode: hf_zebulon", "kode: hf_asyer"),
+    ("kode: youth", "kode: Youth Sabtu"),
     ("Asia/Jayapura", "Asia/Ambon"),
 ])
 def test_jadwal_salah_ditolak(tmp_path, lama, baru):

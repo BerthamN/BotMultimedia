@@ -4,15 +4,15 @@ zona_waktu: Asia/Jayapura   # WIT
 gereja: GSJA Filadelfia Ambon
 
 ibadah:
-  - {nama: "UMAS (Usia Emas)", hari: senin, jam: null, wajib: false, lokasi: null}
-  - {nama: "Doa 1 Jam", hari: senin, jam: "19:00", wajib: false, lokasi: gereja}
-  - {nama: "Kaum Wanita", hari: selasa, jam: null, wajib: false, lokasi: null}
-  - {nama: "Kaum Pria", hari: selasa, jam: null, wajib: false, lokasi: null}
-  - {nama: "40 Menit Dalam Lawatan Tuhan (Kesembuhan Ilahi)", hari: rabu, jam: "19:00", wajib: true, lokasi: gereja}
-  - {nama: "HF Asyer", hari: kamis, jam: null, wajib: false, lokasi: null}
-  - {nama: "HF Zebulon", hari: kamis, jam: null, wajib: false, lokasi: null}
-  - {nama: "HF Yehuda", hari: kamis, jam: null, wajib: false, lokasi: null}
-  - {nama: "Doa & Puasa", hari: jumat, jam: "18:00", wajib: true, lokasi: gereja}
-  - {nama: "Youth", hari: sabtu, jam: "19:00", wajib: false, lokasi: gereja}
-  - {nama: "Ibadah Raya", hari: minggu, jam: "09:00", wajib: true, lokasi: gereja}
-  - {nama: "Sekolah Minggu", hari: minggu, jam: "09:00", wajib: true, lokasi: gereja lantai 2}
+  - {kode: umas, nama: "UMAS (Usia Emas)", hari: senin, jam: null, wajib: false, lokasi: null}
+  - {kode: doa_1_jam, nama: "Doa 1 Jam", hari: senin, jam: "19:00", wajib: false, lokasi: gereja}
+  - {kode: kaum_wanita, nama: "Kaum Wanita", hari: selasa, jam: null, wajib: false, lokasi: null}
+  - {kode: kaum_pria, nama: "Kaum Pria", hari: selasa, jam: null, wajib: false, lokasi: null}
+  - {kode: lawatan_tuhan, nama: "40 Menit Dalam Lawatan Tuhan (Kesembuhan Ilahi)", hari: rabu, jam: "19:00", wajib: true, lokasi: gereja}
+  - {kode: hf_asyer, nama: "HF Asyer", hari: kamis, jam: null, wajib: false, lokasi: null}
+  - {kode: hf_zebulon, nama: "HF Zebulon", hari: kamis, jam: null, wajib: false, lokasi: null}
+  - {kode: hf_yehuda, nama: "HF Yehuda", hari: kamis, jam: null, wajib: false, lokasi: null}
+  - {kode: doa_puasa, nama: "Doa & Puasa", hari: jumat, jam: "18:00", wajib: true, lokasi: gereja}
+  - {kode: youth, nama: "Youth", hari: sabtu, jam: "19:00", wajib: false, lokasi: gereja}
+  - {kode: ibadah_raya, nama: "Ibadah Raya", hari: minggu, jam: "09:00", wajib: true, lokasi: gereja}
+  - {kode: sekolah_minggu, nama: "Sekolah Minggu", hari: minggu, jam: "09:00", wajib: true, lokasi: gereja lantai 2}
